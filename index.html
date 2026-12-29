@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>영상 보기</title>
+<style>
+  :root { color-scheme: light dark; --bg:#eef1f4; --fg:#18222d; --link:#1558b0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121820; --fg:#e6ebf0; --link:#8cbcff; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 24px 16px;
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  /* 화면 높이를 넘지 않도록 폭 제한 */
+  main { width: 100%; max-width: min(960px, calc((100vh - 160px) * 16 / 9)); min-width: min(100%, 320px); }
+  h1 { font-size: 1.4rem; margin-bottom: 16px; word-break: keep-all; }
+  .video { aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  p { margin-top: 12px; font-size: .9rem; }
+  a { color: var(--link); }
+</style>
+</head>
+<body>
+  <main>
+    <h1>영상 보기</h1>
+    <div class="video">
+      <iframe
+        src="https://www.youtube.com/embed/ycnbubyoC0A?rel=0&playsinline=1"
+        title="YouTube 영상"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </div>
+    <p>재생이 안 되면 <a href="https://youtu.be/ycnbubyoC0A" target="_blank" rel="noopener">YouTube에서 보기</a></p>
+  </main>
+</body>
+</html>
